@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=ScrollClick
+Comment=Convert mouse wheel scrolling into left clicks
+Exec=scrollclick
+Icon=input-mouse
+Terminal=false
+Categories=Utility;Accessibility;
