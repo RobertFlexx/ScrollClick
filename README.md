@@ -52,7 +52,7 @@ To build the installer, open the [MSYS2](https://www.msys2.org/) UCRT64 terminal
 
 ### macOS
 
-Install `gtk+3` and `pkg-config` with Homebrew, then build from source. Grant ScrollClick Accessibility and Input Monitoring permissions.
+Install `gtk+3` and `pkg-config` with Homebrew, then open `bin/scrollclick` from the release archive or build from source. Grant ScrollClick Accessibility and Input Monitoring permissions.
 
 ## Build
 
@@ -60,7 +60,7 @@ Requires C++17, CMake, pkg-config and GTK 3. The evdev backend needs libevdev. T
 
 ```sh
 cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
-cmake --build build --parallel
+cmake --build build --parallel 4
 ctest --test-dir build --output-on-failure
 ./build/scrollclick
 ```
@@ -69,4 +69,4 @@ On Linux and FreeBSD, use `-DSCROLLCLICK_EVDEV=OFF` or `-DSCROLLCLICK_X11=OFF` t
 
 ## Releases
 
-GitHub Actions builds and tests the project. Pushing a version tag publishes Linux and FreeBSD archives, a Windows installer and ZIP, and source code with SHA-256 checksums.
+GitHub Actions builds and tests the project. Pushing a version tag publishes Linux, FreeBSD and macOS binaries, a Windows installer and ZIP, source code, and SHA-256 checksums.

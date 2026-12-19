@@ -122,7 +122,7 @@ if [ "$prebuilt" = false ]; then
     build_dir=$(mktemp -d "${TMPDIR:-/tmp}/scrollclick-build.XXXXXXXX")
     trap 'rm -rf "$build_dir"' EXIT HUP INT TERM
     cmake -S "$source_dir" -B "$build_dir" -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTING=OFF -DSCROLLCLICK_EVDEV="$native"
-    cmake --build "$build_dir" --parallel
+    cmake --build "$build_dir" --parallel "${SCROLLCLICK_JOBS:-4}"
 fi
 
 install_files() {

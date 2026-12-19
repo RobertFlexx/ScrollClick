@@ -12,16 +12,19 @@ if [ "${GITHUB_REF_TYPE:-}" = tag ]; then
 else
     cmake -S . -B "$build" -DCMAKE_BUILD_TYPE=Release
 fi
-cmake --build "$build" --parallel
+cmake --build "$build" --parallel "${SCROLLCLICK_JOBS:-4}"
 ctest --test-dir "$build" --output-on-failure
 version=$("$build/scrollclick" --version | awk '{print $2}')
 os=$(uname -s | tr '[:upper:]' '[:lower:]')
+if [ "$os" = darwin ]; then os=macos; fi
 arch=$(uname -m)
 case "$arch" in amd64) arch=x86_64 ;; aarch64) arch=arm64 ;; esac
 name="ScrollClick-$version-$os-$arch"
 mkdir -p "$out/$name"
 out=$(cd "$out" && pwd)
 cmake --install "$build" --prefix "$out/$name"
-install -m 0755 "$root/scripts/install.sh" "$out/$name/install.sh"
+if [ "$os" != macos ]; then
+    install -m 0755 "$root/scripts/install.sh" "$out/$name/install.sh"
+fi
 install -m 0644 "$root/README.md" "$out/$name/README.md"
 tar -C "$out" -czf "$out/$name.tar.gz" "$name"
