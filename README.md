@@ -42,7 +42,7 @@ To undo the setup, close ScrollClick and run:
 sudo ./scripts/revert-wheel.sh
 ```
 
-FreeBSD users need access to their evdev and uinput devices for the native backend.
+FreeBSD users need access to evdev and uinput devices for the native backend. Source builds also need `evdev-proto`.
 
 ### Windows
 

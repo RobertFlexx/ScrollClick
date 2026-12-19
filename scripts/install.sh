@@ -71,7 +71,9 @@ have_dependencies() {
     else
         command -v cmake >/dev/null 2>&1 && command -v c++ >/dev/null 2>&1 &&
             command -v pkg-config >/dev/null 2>&1 && pkg-config --exists gtk+-3.0 x11 xi xtst &&
-            { [ "$native" = false ] || pkg-config --exists libevdev; }
+            { [ "$native" = false ] || pkg-config --exists libevdev; } &&
+            { [ "$os" != FreeBSD ] || [ "$native" = false ] ||
+              [ -f "$(pkg-config --variable=includedir libevdev)/linux/input.h" ]; }
     fi
 }
 
@@ -99,7 +101,7 @@ install_dependencies() {
             esac ;;
         FreeBSD|DragonFly)
             if [ "$native" = true ]; then
-                as_root pkg install -y cmake pkgconf gtk3 libX11 libXi libXtst libevdev
+                as_root pkg install -y cmake pkgconf gtk3 libX11 libXi libXtst libevdev evdev-proto
             else
                 as_root pkg install -y cmake pkgconf gtk3 libX11 libXi libXtst
             fi ;;

@@ -46,7 +46,7 @@ jobs:
         with:
           usesh: true
           mem: 4096
-          prepare: pkg install -y cmake pkgconf gtk3 libevdev libX11 libXi libXtst
+          prepare: pkg install -y cmake pkgconf gtk3 libevdev evdev-proto libX11 libXi libXtst
           run: |
             scripts/package-unix.sh build-freebsd dist
       - uses: actions/upload-artifact@v4
