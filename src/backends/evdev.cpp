@@ -378,7 +378,7 @@ void runEvdev(RunContext &context) {
       }
     } else if (running && (lastActiveCount != 0 || failure != lastFailure)) {
       context.setStatus("Waiting for a wheel mouse to reconnect" +
-                        (failure.empty() ? std::string{} : " — " + failure));
+                        (failure.empty() ? std::string{} : ": " + failure));
     }
 
     lastActiveCount = active.size();
