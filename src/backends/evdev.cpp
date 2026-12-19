@@ -17,7 +17,7 @@ namespace {
 constexpr const char *InputDirectory = "/dev/input";
 constexpr const char *VirtualPrefix = "ScrollClick: ";
 #ifdef __linux__
-constexpr const char *PermissionHint = "Run sudo scripts/setup-wheel.sh, then sign in again (or use the new group).";
+constexpr const char *PermissionHint = "Run sudo scripts/setup-wheel.sh and restart ScrollClick.";
 #else
 constexpr const char *PermissionHint = "Check evdev and uinput permissions, or use the X11 backend.";
 #endif

@@ -136,7 +136,7 @@ install_files() {
         "$@" install -m 0644 "$source_dir/share/applications/scrollclick.desktop" "$prefix/share/applications/scrollclick.desktop"
         if [ -d "$source_dir/share/scrollclick/scripts" ]; then
             "$@" install -d "$prefix/share/scrollclick/scripts"
-            for script in setup-wheel.sh revert-wheel.sh; do
+            for script in setup-wheel.sh revert-wheel.sh wheel-access.sh; do
                 "$@" install -m 0755 "$source_dir/share/scrollclick/scripts/$script" "$prefix/share/scrollclick/scripts/$script"
             done
         fi

@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.16)
-project(ScrollClick VERSION 0.1.0 LANGUAGES CXX)
+project(ScrollClick VERSION 0.1.1 LANGUAGES CXX)
 set(SCROLLCLICK_BUILD_VERSION "${PROJECT_VERSION}" CACHE STRING "Version displayed by ScrollClick")
 
 include(GNUInstallDirs)
@@ -61,7 +61,7 @@ install(TARGETS scrollclick RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR})
 if(UNIX AND NOT APPLE)
   install(FILES packaging/scrollclick.desktop DESTINATION ${CMAKE_INSTALL_DATADIR}/applications)
   if(CMAKE_SYSTEM_NAME STREQUAL "Linux")
-    install(PROGRAMS scripts/setup-wheel.sh scripts/revert-wheel.sh
+    install(PROGRAMS scripts/setup-wheel.sh scripts/revert-wheel.sh scripts/wheel-access.sh
       DESTINATION ${CMAKE_INSTALL_DATADIR}/scrollclick/scripts)
   endif()
 endif()

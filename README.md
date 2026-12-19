@@ -30,11 +30,7 @@ sudo ./scripts/setup-wheel.sh
 
 For an installed copy, the scripts are in `~/.local/share/scrollclick/scripts/`. You can also pass `--setup-wheel` to the installer.
 
-The script grants your account access to wheel mice and uinput through a `scrollclick` group. Log out and back in, or launch it immediately with:
-
-```sh
-sg scrollclick -c 'scrollclick'
-```
+The script grants your account access to wheel mice and uinput. It works in your current desktop session, so you can start ScrollClick again immediately.
 
 To undo the setup, close ScrollClick and run:
 
